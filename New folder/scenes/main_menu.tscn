@@ -1,0 +1,71 @@
+[gd_scene format=3 uid="uid://q8bc812oon3p"]
+
+[ext_resource type="Script" uid="uid://bjullc8kb5qj" path="res://scenes/main_menu.gd" id="1_l6cm7"]
+[ext_resource type="Texture2D" uid="uid://c7c31m6u3bfeo" path="res://sprites/backgrounds/pink_gradient.tres" id="2_ekxnf"]
+[ext_resource type="AudioStream" uid="uid://d0c1powj3tflj" path="res://sounds/fopihe-calm-gaming-flow-325508.mp3" id="3_bqqt6"]
+[ext_resource type="FontFile" uid="uid://crdhprfu1f13a" path="res://Fonts/Cute Dog.otf" id="3_wu84c"]
+
+[node name="MainMenu" type="Control" unique_id=1517722600]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_l6cm7")
+
+[node name="Background" type="TextureRect" parent="." unique_id=1211242758]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = 2.0
+offset_bottom = 2.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("2_ekxnf")
+expand_mode = 1
+
+[node name="Title" type="Label" parent="." unique_id=1041550717]
+modulate = Color(0.35816857, 0.17096129, 0.13144046, 1)
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -254.0
+offset_top = 89.0
+offset_right = 223.0
+offset_bottom = 177.0
+grow_horizontal = 2
+theme_override_fonts/font = ExtResource("3_wu84c")
+theme_override_font_sizes/font_size = 200
+text = "PINK MATCH"
+horizontal_alignment = 1
+
+[node name="PlayButton" type="Button" parent="." unique_id=1670595359]
+custom_minimum_size = Vector2(280, 80)
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -47.5
+offset_top = -29.0
+offset_right = 47.5
+offset_bottom = 29.0
+grow_horizontal = 2
+grow_vertical = 2
+pivot_offset = Vector2(140, 40)
+theme_override_fonts/font = ExtResource("3_wu84c")
+theme_override_font_sizes/font_size = 72
+text = "PLAY"
+
+[node name="MusicPlayer" type="AudioStreamPlayer2D" parent="." unique_id=43703696]
+stream = ExtResource("3_bqqt6")
+autoplay = true
+
+[connection signal="mouse_entered" from="PlayButton" to="." method="_on_play_button_mouse_entered"]
+[connection signal="mouse_exited" from="PlayButton" to="." method="_on_play_button_mouse_exited"]
+[connection signal="pressed" from="PlayButton" to="." method="_on_play_button_pressed"]

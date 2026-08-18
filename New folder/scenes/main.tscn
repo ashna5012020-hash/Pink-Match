@@ -1,0 +1,79 @@
+[gd_scene format=3 uid="uid://b8cjd5xlk3m1p"]
+
+[ext_resource type="Script" uid="uid://bs7j0wtyby7nv" path="res://scripts/main.gd" id="1_ig7tw"]
+[ext_resource type="PackedScene" uid="uid://bqn0mkisu2aba" path="res://scenes/tile.tscn" id="2_0xm2m"]
+[ext_resource type="PackedScene" uid="uid://d1i8o2nh1b3a" path="res://scenes/sparkles.tscn" id="3_kek77"]
+[ext_resource type="Texture2D" uid="uid://2d4u3m6gcbdy" path="res://sprites/tiles/tile-godot.png" id="3_lquwl"]
+[ext_resource type="Texture2D" uid="uid://bq4g2gd7da3df" path="res://sprites/tiles/tile-spikes.png" id="4_7mycd"]
+[ext_resource type="Texture2D" uid="uid://bpmympuobpc5m" path="res://sprites/tiles/tile-gem.png" id="5_272bh"]
+[ext_resource type="Texture2D" uid="uid://df3gu8bu3jpop" path="res://sprites/tiles/tile-grass.png" id="6_272bh"]
+[ext_resource type="Texture2D" uid="uid://bd2a1b0sxat0b" path="res://sprites/tiles/tile-kenney.png" id="7_5vw27"]
+[ext_resource type="Texture2D" uid="uid://c26xoi1o70ttr" path="res://sprites/cursors/cursor-hand-open.png" id="9_4c57u"]
+[ext_resource type="Texture2D" uid="uid://eailhed83ju8" path="res://sprites/cursors/cursor-hand-closed.png" id="10_efxa6"]
+[ext_resource type="Texture2D" uid="uid://c7c31m6u3bfeo" path="res://sprites/backgrounds/pink_gradient.tres" id="11_ya4ey"]
+[ext_resource type="FontFile" uid="uid://crdhprfu1f13a" path="res://Fonts/Cute Dog.otf" id="12_eb6dy"]
+
+[node name="Main" type="Node2D" unique_id=1469547217]
+script = ExtResource("1_ig7tw")
+tile_scene = ExtResource("2_0xm2m")
+sparkles_scene = ExtResource("3_kek77")
+textures = Array[Texture2D]([ExtResource("3_lquwl"), ExtResource("4_7mycd"), ExtResource("5_272bh"), ExtResource("6_272bh"), ExtResource("7_5vw27")])
+open_hand_cursor = ExtResource("9_4c57u")
+closed_hand_cursor = ExtResource("10_efxa6")
+
+[node name="Board" type="Node2D" parent="." unique_id=879210771]
+position = Vector2(21, 5)
+
+[node name="BackgroundLayer" type="CanvasLayer" parent="." unique_id=471099890]
+layer = -1
+
+[node name="Background" type="ColorRect" parent="BackgroundLayer" unique_id=855059860]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_right = -5.0
+offset_bottom = 2.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0.9628392, 0.5810837, 0.6987772, 1)
+
+[node name="PinkGradient" type="Sprite2D" parent="BackgroundLayer" unique_id=262433353]
+position = Vector2(578.5, 322.49997)
+scale = Vector2(8.914063, 5.1015625)
+texture = ExtResource("11_ya4ey")
+
+[node name="UI" type="CanvasLayer" parent="." unique_id=1234973726]
+
+[node name="ScoreLabel" type="Label" parent="UI" unique_id=1984381339]
+anchors_preset = 10
+anchor_right = 1.0
+offset_bottom = 45.0
+grow_horizontal = 2
+theme_override_fonts/font = ExtResource("12_eb6dy")
+theme_override_font_sizes/font_size = 50
+text = "Score: 0 👀"
+horizontal_alignment = 1
+
+[node name="TimeLabel" type="Label" parent="UI" unique_id=282388517]
+anchors_preset = 10
+anchor_right = 1.0
+offset_left = 25.0
+offset_top = 7.0
+offset_right = 25.0
+offset_bottom = 52.0
+grow_horizontal = 2
+theme_override_fonts/font = ExtResource("12_eb6dy")
+theme_override_font_sizes/font_size = 50
+text = "Time: 60 ⌛"
+
+[node name="ComboLabel" type="Label" parent="UI" unique_id=1057811830]
+visible = false
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_font_sizes/font_size = 48
+horizontal_alignment = 1
+vertical_alignment = 1

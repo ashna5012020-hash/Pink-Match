@@ -1,0 +1,75 @@
+[gd_scene format=3 uid="uid://bqi7o4inteqrk"]
+
+[ext_resource type="Script" uid="uid://mk2v6bjb373p" path="res://scenes/game_over.gd" id="1_xeevv"]
+[ext_resource type="Texture2D" uid="uid://c7c31m6u3bfeo" path="res://sprites/backgrounds/pink_gradient.tres" id="2_wqhvx"]
+[ext_resource type="FontFile" uid="uid://crdhprfu1f13a" path="res://Fonts/Cute Dog.otf" id="3_tbwuq"]
+
+[node name="GameOver" type="Control" unique_id=1785392778]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_xeevv")
+
+[node name="Background" type="ColorRect" parent="." unique_id=190488764]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.7344363, 0.2718833, 0.895881, 1)
+
+[node name="PinkGradient" type="Sprite2D" parent="." unique_id=1532071114]
+position = Vector2(579.5, 322.49997)
+scale = Vector2(9.039062, 5.101562)
+texture = ExtResource("2_wqhvx")
+
+[node name="Title" type="Label" parent="." unique_id=694371359]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -176.0
+offset_top = 68.0
+offset_right = 172.0
+offset_bottom = 156.0
+grow_horizontal = 2
+theme_override_fonts/font = ExtResource("3_tbwuq")
+theme_override_font_sizes/font_size = 200
+text = "Game Over ☠️"
+horizontal_alignment = 1
+
+[node name="FinalScoreLabel" type="Label" parent="." unique_id=568021127]
+layout_mode = 0
+offset_left = 403.0
+offset_top = 230.0
+offset_right = 744.0
+offset_bottom = 320.0
+theme_override_fonts/font = ExtResource("3_tbwuq")
+theme_override_font_sizes/font_size = 100
+text = "Final Score: 0"
+horizontal_alignment = 1
+
+[node name="PlayAgainButton" type="Button" parent="." unique_id=1766671817]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -136.0
+offset_top = 93.0
+offset_right = 127.0
+offset_bottom = 191.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_fonts/font = ExtResource("3_tbwuq")
+theme_override_font_sizes/font_size = 100
+text = "Play Again"
+
+[connection signal="mouse_entered" from="PlayAgainButton" to="." method="_on_play_again_button_mouse_entered"]
+[connection signal="mouse_exited" from="PlayAgainButton" to="." method="_on_play_again_button_mouse_exited"]
+[connection signal="pressed" from="PlayAgainButton" to="." method="_on_play_again_button_pressed"]
